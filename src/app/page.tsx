@@ -65,41 +65,26 @@ export default function ArchiveExperiencePage() {
             >
               {/* Subtle top chapter navigation once page is turned */}
               {pageTurned && (
-                <nav
-                  aria-label="Archive chapters"
-                  className="no-print sticky top-0 z-30 border-b border-[#986B43]/30 bg-[#F6EBDD]/90 px-4 py-3 backdrop-blur-md sm:px-6"
-                >
-                  <div className="mx-auto flex max-w-4xl items-center justify-center gap-4 overflow-x-auto text-[10px] uppercase tracking-[0.12em] text-[#38251D]/85 sm:gap-8 sm:text-[11px] sm:tracking-[0.2em]">
-                    <a
-                      href="#bouquet-section"
-                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
-                    >
-                      Bouquet
-                    </a>
-                    <a
-                      href="#photo-archive"
-                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
-                    >
-                      Photographs
-                    </a>
-                    <a
-                      href="#moving-memories"
-                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
-                    >
-                      Videos
-                    </a>
-                    <a
-                      href="#garden-interlude"
-                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
-                    >
-                      Botanicals
-                    </a>
-                    <a
-                      href="#main-letter"
-                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
-                    >
-                      The Letter
-                    </a>
+                <nav aria-label="Archive chapter index" className="no-print sticky top-0 z-30 border-b border-[#986B43]/30 bg-[#F2E9D9]/95 px-4 py-3 backdrop-blur-md sm:px-6">
+                  <div className="archive-index mx-auto max-w-4xl px-4 py-3 sm:px-5">
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <p className="text-[9px] uppercase tracking-[0.24em] text-[#986B43]">A small index · Five little chapters</p>
+                      <span className="font-hand text-sm text-[#713E43]">kept for you ♡</span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-center sm:grid-cols-5 sm:gap-3">
+                      {[
+                        ["01", "Bouquet", "#bouquet-section"],
+                        ["02", "Photographs", "#photo-archive"],
+                        ["03", "Film", "#moving-memories"],
+                        ["04", "Botanicals", "#garden-interlude"],
+                        ["05", "Letter", "#main-letter"],
+                      ].map(([number, label, href]) => (
+                        <a key={number} href={href} className="archive-index__link group flex min-h-12 flex-col items-center justify-center px-1 py-1 text-[#38251D] transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]">
+                          <span className="text-[9px] tracking-[0.18em] text-[#986B43]/80">{number}</span>
+                          <span className="font-hand text-base leading-tight sm:text-lg">{label}</span>
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </nav>
               )}
@@ -122,18 +107,18 @@ export default function ArchiveExperiencePage() {
                       <p className="text-center text-[10px] uppercase tracking-[0.28em] text-[#89917A]">Folio III · A tiny botanical study</p>
                       <h2 id="botanical-study-heading" className="mt-3 text-center font-display text-3xl text-[#211711] sm:text-4xl">Things that bloom when I think of you</h2>
                       <p className="mx-auto mt-3 max-w-xl text-center font-serif text-base italic text-[#38251D]/80 sm:text-lg">Three little specimens, each with a thought pressed beside it.</p>
-                      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                      <div className="herbarium-grid mt-10 grid grid-cols-1 gap-5 sm:grid-cols-[1.2fr_.8fr]">
                         {([
-                          { kind: "tulip" as const, name: "Tulipa", common: "The tulip", observation: "A gentle beginning", number: "01", detail: "A flower for quiet growth and the courage to begin softly.", className: "specimen-tulip" },
-                          { kind: "sunflower" as const, name: "Helianthus", common: "The sunflower", observation: "A little sunshine", number: "02", detail: "A little reminder to look for warmth in ordinary afternoons.", className: "specimen-sunflower" },
-                          { kind: "rose" as const, name: "Rosa", common: "The rose", observation: "A quiet keepsake", number: "03", detail: "Some small moments stay with us long after the petals fall.", className: "specimen-rose" },
+                          { kind: "tulip" as const, name: "Tulipa", common: "The tulip", observation: "A gentle beginning", number: "001", className: "specimen-tulip" },
+                          { kind: "sunflower" as const, name: "Helianthus", common: "The sunflower", observation: "A little sunshine", number: "002", className: "specimen-sunflower" },
+                          { kind: "rose" as const, name: "Rosa", common: "The rose", observation: "A quiet keepsake", number: "003", className: "specimen-rose" },
                         ]).map((specimen) => {
                           const isActive = activeSpecimen === specimen.kind;
                           return (
-                            <article key={specimen.kind} className={`specimen-sheet ${specimen.className} relative flex min-h-[280px] flex-col items-center px-5 pb-5 pt-6 text-center ${isActive ? "is-selected" : ""}`}>
+                            <article key={specimen.kind} className={`specimen-sheet specimen-sheet--${specimen.kind} ${specimen.className} relative flex flex-col items-center px-5 pb-5 pt-6 text-center ${isActive ? "is-selected" : ""}`}>
                               <span className="absolute left-4 top-3 font-serif text-[10px] tracking-[0.2em] text-[#986B43]/80">SPECIMEN {specimen.number}</span>
                               <span aria-hidden="true" className="absolute right-4 top-3 h-2 w-2 rounded-full bg-[#986B43]/50" />
-                              <div className="mt-5 flex h-24 items-center justify-center">
+                              <div className={`mt-5 flex items-center justify-center ${specimen.kind === "tulip" ? "herbarium-specimen__art--large" : "herbarium-specimen__art"}`}>
                                 <PressedFlower variant={specimen.kind} className="my-0 py-2" />
                               </div>
                               <p className="mt-1 text-[10px] uppercase tracking-[0.22em] text-[#89917A]">{specimen.name}</p>
