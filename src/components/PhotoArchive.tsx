@@ -91,7 +91,6 @@ export function PhotoArchive() {
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, (max-width: 1399px) 32vw, 28vw"
-                      loading={index === 0 ? "eager" : "lazy"}
                       priority={index === 0}
                       style={{ objectPosition: photo.focalPoint, objectFit: "contain" }}
                     />
