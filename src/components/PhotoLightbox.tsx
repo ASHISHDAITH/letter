@@ -82,7 +82,7 @@ export function PhotoLightbox({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#211711]/92 p-4 backdrop-blur-md sm:p-8"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#211711] p-4 backdrop-blur-md sm:p-8"
         >
           <button
             ref={closeButtonRef}
