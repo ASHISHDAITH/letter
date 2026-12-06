@@ -24,12 +24,11 @@ export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
       : "flower-note-rose rotate-[-0.15deg]";
 
   return (
-    <div className="mx-auto min-h-[132px] w-full max-w-md" aria-live="polite">
+    <div id="flower-note" className="mx-auto min-h-[132px] w-full max-w-md" aria-live="polite">
       <AnimatePresence mode="wait">
         {activeFlower ? (
           <motion.article
             key={activeFlower}
-            id="flower-note"
             initial={{ opacity: 0, y: 12, rotate: -0.5, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, y: -7, rotate: 0.35, scale: 0.985 }}

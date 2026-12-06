@@ -62,12 +62,12 @@ export function OpeningPage({ onTurnPage, hasTurnedPage }: OpeningPageProps) {
               />
             </div>
 
-            <h2
+            <h1
               id="opening-salutation"
               className="mt-2 font-hand text-4xl font-normal text-[#38251D] sm:text-5xl"
             >
               {OPENING_PAGE_COPY.salutation}
-            </h2>
+            </h1>
 
             <blockquote className="mt-6 font-serif text-xl leading-relaxed italic text-[#38251D] sm:text-2xl">
               &ldquo;{OPENING_PAGE_COPY.epigraph}&rdquo;

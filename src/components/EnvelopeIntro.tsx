@@ -65,7 +65,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
             <p className="relative z-10 mt-2 text-[11px] uppercase tracking-[0.22em] text-[#986B43]">Kept gently · Private archive</p>
 
             <div className="relative z-20 mt-5 flex flex-col items-center">
-              <button type="button" aria-expanded={stampNoteOpen} onClick={() => setStampNoteOpen((open) => !open)} className="group relative flex min-h-14 min-w-14 items-center justify-center border-2 border-dashed border-[#986B43]/70 bg-[#E9D9BC]/65 px-3 py-2 text-center transition-transform hover:-rotate-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#713E43]" aria-label="Open the little note on the envelope stamp">
+              <button type="button" aria-expanded={stampNoteOpen} onClick={() => setStampNoteOpen((open) => !open)} className="group relative flex min-h-14 min-w-14 items-center justify-center border-2 border-dashed border-[#986B43]/70 bg-[#E9D9BC]/65 px-3 py-2 text-center transition-transform hover:-rotate-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#713E43]" aria-label="Open the Special delivery note on the envelope stamp">
                 <span className="font-serif text-[9px] uppercase tracking-[0.18em] text-[#713E43]">Special<br/>delivery</span>
                 <span aria-hidden="true" className="absolute -right-1 -top-1 text-xs text-[#A45D61]">♡</span>
               </button>

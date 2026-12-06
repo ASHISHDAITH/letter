@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import process from "node:process";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
 
 const baseUrl = process.env.BASE_URL ?? "http://127.0.0.1:3000";
 const widths = [320, 360, 375, 390, 414, 768, 1024, 1280, 1440, 1920];
@@ -28,10 +29,34 @@ async function waitForServer() {
   throw new Error("The production server did not become ready within 30 seconds.");
 }
 
+async function checkAccessibility(page, label) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+    .analyze();
+
+  const serious = results.violations.filter((item) => item.impact === "serious" || item.impact === "critical");
+  const moderate = results.violations.filter((item) => item.impact === "moderate");
+  console.log(`Accessibility ${label}: ${results.violations.length} violations (${serious.length} serious/critical, ${moderate.length} moderate)`);
+
+  for (const violation of results.violations) {
+    console.log(`  [${violation.impact}] ${violation.id}: ${violation.help} (${violation.nodes.length} elements)`);
+    for (const node of violation.nodes) {
+      console.log(`    target=${node.target.join(" ")}; ${node.failureSummary?.replace(/\\s+/g, " ").slice(0, 500) ?? ""}`);
+    }
+  }
+  assert(serious.length === 0, `Accessibility ${label}: serious or critical violations: ${serious.map((item) => item.id).join(", ")}.`);
+}
+
 async function enterArchive(page) {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 90000 });
+  if ([320, 1440].includes(page.viewportSize()?.width ?? 0)) {
+    await checkAccessibility(page, "sealed envelope");
+  }
   await page.locator('section[aria-label="Sealed letter envelope"] button').last().click();
   await page.locator("#opening-page").waitFor({ state: "visible", timeout: 15000 });
+  if ([320, 1440].includes(page.viewportSize()?.width ?? 0)) {
+    await checkAccessibility(page, "opening folio");
+  }
   await page.getByRole("button", { name: "Turn the page" }).click();
   await page.locator("#bouquet-section").waitFor({ state: "attached", timeout: 15000 });
   await page.locator("#photo-archive").waitFor({ state: "attached" });
@@ -56,6 +81,9 @@ async function checkGallery(page, width) {
   const photoButton = page.locator("#photo-archive .gallery-print button").first();
   await photoButton.click();
   await page.locator("#photo-lightbox-dialog").waitFor({ state: "visible" });
+  if ([320, 1440].includes(width)) {
+    await checkAccessibility(page, `lightbox at ${width}px`);
+  }
   const firstTitle = await page.locator("#photo-lightbox-title").innerText();
   await page.getByRole("button", { name: "Next photograph" }).click();
   const secondTitle = await page.locator("#photo-lightbox-title").innerText();
@@ -102,6 +130,10 @@ async function main() {
 
       const bouquetCards = await page.locator("#garden-interlude .bouquet-folio__card").count();
       assert(bouquetCards === 3, `At ${width}px: expected three unique bouquet cards, found ${bouquetCards}.`);
+
+      if ([320, 1440].includes(width)) {
+        await checkAccessibility(page, `archive at ${width}px`);
+      }
 
       const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
       assert(reducedMotion, `At ${width}px: reduced-motion preference was not applied.`);

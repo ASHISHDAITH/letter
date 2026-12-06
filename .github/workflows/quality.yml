@@ -32,6 +32,27 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Capture npm security advisories
+        shell: bash
+        run: |
+          mkdir -p test-results
+          npm audit --json > test-results/npm-audit-all.json || true
+          npm audit --omit=dev --json > test-results/npm-audit-production.json || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          for (const file of ["test-results/npm-audit-all.json", "test-results/npm-audit-production.json"]) {
+            const report = JSON.parse(readFileSync(file, "utf8"));
+            console.log(`\n${file}: ${report.metadata?.vulnerabilities?.total ?? "unknown"} total advisories`);
+            for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+              const via = item.via.map((entry) => typeof entry === "string" ? entry : entry.title).join("; ");
+              console.log(`- ${name}: ${item.severity}; direct=${item.isDirect}; range=${item.range}; fix=${JSON.stringify(item.fixAvailable)}; ${via}`);
+            }
+          }
+          NODE
+
+      - name: Enforce the captured security audit
+        run: npm audit --audit-level=moderate
+
       - name: ESLint
         run: npm run lint
 
@@ -53,7 +74,7 @@ jobs:
           exit 1
 
       - name: Install browser test runner without changing the project lockfile
-        run: npm install --no-save --package-lock=false playwright
+        run: npm install --no-save --package-lock=false playwright @axe-core/playwright
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
