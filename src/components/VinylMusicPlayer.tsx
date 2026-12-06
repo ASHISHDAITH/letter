@@ -16,6 +16,7 @@ import { RosePetal } from "./RoseDecorations";
 
 const YOUTUBE_VIDEO_ID = "y1cBhJLNNXU";
 const YOUTUBE_URL = "https://www.youtube.com/watch?v=y1cBhJLNNXU";
+const YOUTUBE_ORIGIN = "https://www.youtube.com";
 const SPOTIFY_URL = "https://open.spotify.com/album/3KmSMUwyrakryureTNI4U8";
 
 /**
@@ -43,7 +44,7 @@ export function VinylMusicPlayer() {
     const handleMessage = (event: MessageEvent) => {
       if (
         typeof event.origin !== "string" ||
-        !event.origin.includes("youtube.com")
+        event.origin !== YOUTUBE_ORIGIN
       ) {
         return;
       }
@@ -155,8 +156,14 @@ export function VinylMusicPlayer() {
 
               <button
                 type="button"
-                onClick={() => setIsExpanded(false)}
-                aria-label="Minimize music player"
+                onClick={() => {
+                  // Closing the card also stops playback so reopening never starts the song unexpectedly.
+                  setIsPlaying(false);
+                  setIsMuted(false);
+                  setHasInteracted(false);
+                  setIsExpanded(false);
+                }}
+                aria-label="Close music player and stop the song"
                 className="flex h-7 w-7 items-center justify-center rounded-full text-[#38251D]/70 transition-colors hover:bg-[#E9D9BC] hover:text-[#211711] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
               >
                 <Minus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -271,6 +278,7 @@ export function VinylMusicPlayer() {
                   title="Glue Song by beabadoobee — Official YouTube Player"
                   allow="autoplay; encrypted-media; picture-in-picture"
                   allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
                   className="h-[154px] w-full"
                 />
               </div>
