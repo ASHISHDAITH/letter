@@ -5,16 +5,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { FLOWER_MESSAGES, FlowerKind } from "@/data/flowers";
 import { PressedFlower } from "./PressedFlower";
+import { RoseCornerIllustration } from "./RoseDecorations";
 
 interface FlowerMessageProps {
   activeFlower: FlowerKind | null;
   onClose: () => void;
 }
 
-const flowerVariant: Record<FlowerKind, "tulip" | "sunflower" | "rose"> = {
+const flowerVariant: Record<Exclude<FlowerKind, "rose">, "tulip" | "sunflower"> = {
   tulip: "tulip",
   sunflower: "sunflower",
-  rose: "rose",
 };
 
 export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
@@ -24,6 +24,7 @@ export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
         {activeFlower ? (
           <motion.article
             key={activeFlower}
+            id="flower-note"
             initial={{ opacity: 0, y: 12, rotate: -0.5, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
             exit={{ opacity: 0, y: -7, rotate: 0.35, scale: 0.985 }}
@@ -60,10 +61,14 @@ export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
                   {FLOWER_MESSAGES[activeFlower].title}
                 </p>
               </div>
-              <PressedFlower
-                variant={flowerVariant[activeFlower]}
-                className="shrink-0 py-0 [&>span]:hidden"
-              />
+              {activeFlower === "rose" ? (
+                <RoseCornerIllustration className="h-12 w-12 shrink-0" />
+              ) : (
+                <PressedFlower
+                  variant={flowerVariant[activeFlower]}
+                  className="shrink-0 py-0 [&>span]:hidden"
+                />
+              )}
             </div>
 
             <p className="relative z-[1] mt-2 font-hand text-[22px] leading-[1.45] text-[#38251D] sm:text-2xl">
