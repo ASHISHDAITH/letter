@@ -22,7 +22,7 @@ export function HandwrittenNote() {
           whileInView={{ opacity: 1, y: 0, rotate: -1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="vintage-letter-paper burnt-paper-edge relative mx-auto max-w-xl rounded-xs border border-[#986B43]/50 px-7 py-9 sm:px-11 sm:py-11"
+          className="vintage-letter-paper heirloom-letter burnt-paper-edge relative mx-auto max-w-xl rounded-xs border border-[#986B43]/50 px-7 py-9 sm:px-11 sm:py-11"
         >
           {/* Delicate paper-slip tape corner */}
           <span
@@ -40,7 +40,7 @@ export function HandwrittenNote() {
                 {PS_NOTE_COPY.label}
               </p>
               <RoseBotanicalBorder className="my-3 justify-start" />
-              <p className="font-hand text-2xl leading-[1.45] text-[#38251D] sm:text-[28px]">
+              <p className="letter-ink text-2xl leading-[1.55] sm:text-[28px]">
                 {PS_NOTE_COPY.text}
               </p>
             </div>
