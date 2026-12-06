@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { FLOWER_MESSAGES, FlowerKind } from "@/data/flowers";
 import { PressedFlower } from "./PressedFlower";
-import { RoseCornerIllustration } from "./RoseDecorations";
 
 interface FlowerMessageProps {
   activeFlower: FlowerKind | null;
