@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --espresso: #211711;
+  --parchment: #f2e9d9;
+  --ivory: #e8ddc9;
+  --champagne: #d8c19b;
+  --bronze: #a98255;
+  --chocolate: #35261f;
+  --sage: #89917a;
+  --butter: #f1d477;
+  --cream: #fff9ec;
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-hand: var(--font-handwriting), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  background-color: var(--parchment);
+  color: var(--espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle organic cotton-paper texture overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Fine stationery horizontal rule subtly visible inside the main letter */
+.letter-sheet {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(216, 193, 155, 0.16), transparent 52%),
+    radial-gradient(circle at 86% 88%, rgba(169, 130, 85, 0.1), transparent 48%),
+    linear-gradient(to bottom, transparent 35px, rgba(169, 130, 85, 0.065) 36px);
+  background-size: 100% 100%, 100% 100%, 100% 36px;
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e8ddc9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a98255;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #35261f;
+}
+
+/* Print-friendly keepsake styling for the main letter */
+@media print {
+  body {
+    background: #fff9ec !important;
+    color: #211711 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-letter {
+    box-shadow: none !important;
+    border: 1px solid #d8c19b !important;
+    padding: 1.5rem !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
