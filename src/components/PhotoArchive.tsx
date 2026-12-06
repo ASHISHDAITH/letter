@@ -60,9 +60,13 @@ export function PhotoArchive() {
           </div>
         </motion.div>
 
-        {/* Pinterest-inspired Editorial Masonry */}
+        {/* A contact sheet of real photographs, arranged like prints in an archive box. */}
         <p className="heirloom-margin-note mx-auto mt-8 max-w-lg -rotate-1 text-center text-xl sm:text-2xl">little pieces of us, pressed between pages ♡</p>
-        <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 sm:gap-7">
+        <div className="mt-6 flex items-center justify-between border-y border-[#986B43]/25 py-2 text-[9px] uppercase tracking-[0.22em] text-[#986B43]">
+          <span>Contact prints · Personal archive</span>
+          <span>{String(visiblePhotos.length).padStart(2, "0")} frames shown</span>
+        </div>
+        <div className="gallery-grid mt-12">
           {visiblePhotos.map((photo, index) => {
             const isPolaroid = photo.frame === "polaroid";
             const isFeature = photo.frame === "feature";
@@ -74,7 +78,7 @@ export function PhotoArchive() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.65, delay: (index % 3) * 0.06 }}
-                className="mb-6 break-inside-avoid sm:mb-7"
+                className={`gallery-print gallery-print--${index === 0 ? "hero" : index === 1 ? "portrait" : index === 2 ? "landscape" : index === 5 ? "wide" : "standard"}`}
               >
                 <button
                   type="button"
@@ -111,9 +115,9 @@ export function PhotoArchive() {
                   )}
 
                   <div
-                    className="relative w-full overflow-hidden rounded-[2px] bg-[#E9D9BC]"
+                    className="gallery-print__image relative w-full overflow-hidden rounded-[2px] bg-[#E9D9BC]"
                     style={{
-                      aspectRatio: `${photo.width} / ${photo.height}`,
+                      aspectRatio: photo.frame === "feature" ? "4 / 5" : photo.orientation === "portrait" ? "4 / 5" : "5 / 4",
                     }}
                   >
                     <Image
@@ -159,7 +163,7 @@ export function PhotoArchive() {
             <p className="mt-2 font-serif text-sm italic text-[#38251D]/75">A few little things, gathered from this archive.</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {GALLERY_PHOTOS.filter((photo) => photo.featured).slice(0, 4).map((photo) => (
-                <button key={photo.id} type="button" onClick={() => { setShowAll(true); setLightboxIndex(GALLERY_PHOTOS.filter((item) => item.featured).findIndex((item) => item.id === photo.id)); }} className="group/item flex items-center gap-2 rounded-sm border border-[#986B43]/25 bg-[#FFF9EC] p-2 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]">
+                <button key={photo.id} type="button" onClick={() => { setShowAll(true); setLightboxIndex(GALLERY_PHOTOS.findIndex((item) => item.id === photo.id)); }} className="group/item flex items-center gap-2 rounded-sm border border-[#986B43]/25 bg-[#FFF9EC] p-2 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]">
                   <span className="relative h-12 w-10 shrink-0 overflow-hidden bg-[#E9D9BC]">
                     <Image src={photo.src} alt="" fill sizes="40px" className="object-cover" />
                   </span>
