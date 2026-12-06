@@ -32,7 +32,7 @@ async function enterArchive(page) {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 90000 });
   await page.locator('section[aria-label="Sealed letter envelope"] button').last().click();
   await page.locator("#opening-page").waitFor({ state: "visible", timeout: 15000 });
-  await page.locator("#opening-page button").click();
+  await page.getByRole("button", { name: "Turn the page" }).click();
   await page.locator("#bouquet-section").waitFor({ state: "attached", timeout: 15000 });
   await page.locator("#photo-archive").waitFor({ state: "attached" });
 }
