@@ -501,12 +501,6 @@ body {
   height: 100%;
   flex-direction: column;
 }
-.gallery-print__image {
-  flex: 1 1 auto;
-  min-height: 220px;
-  aspect-ratio: auto !important;
-}
-.gallery-print--hero .gallery-print__image { min-height: 340px; }
 .gallery-print--hero { grid-column: span 6; }
 .gallery-print--portrait,
 .gallery-print--landscape,
@@ -527,7 +521,6 @@ body {
 @media (min-width: 768px) {
   .gallery-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.4rem; }
   .gallery-print--hero { grid-column: span 7; grid-row: span 2; }
-  .gallery-print--hero .gallery-print__image { min-height: 480px; }
   .gallery-print--portrait,
   .gallery-print--landscape { grid-column: span 5; }
   .gallery-print--wide { grid-column: span 4; }
@@ -678,6 +671,8 @@ body {
 .gallery-print__image {
   display: grid;
   place-items: center;
+  flex: 0 0 auto;
+  min-height: 0;
   width: 100%;
   isolation: isolate;
   background:
