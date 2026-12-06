@@ -163,7 +163,7 @@ export function MemoryVideo() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#D8C19B]">
-            Folio IV · Moving Memories
+            Folio V · Moving Memories
           </p>
           <h2
             id="videos-heading"

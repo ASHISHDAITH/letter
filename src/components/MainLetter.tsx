@@ -115,7 +115,7 @@ export function MainLetter() {
 
           {/* Page Folio Marker */}
           <div className="mb-8 flex items-center justify-between border-b border-[#986B43]/35 pb-4 pl-16 text-[11px] uppercase tracking-[0.24em] text-[#986B43] sm:pl-20">
-            <span>Folio V · The Letter</span>
+            <span>Folio VI · The Letter</span>
             <HandwrittenAnnotation
               text="one of my favourite pages"
               className="hidden text-base sm:inline-block"
