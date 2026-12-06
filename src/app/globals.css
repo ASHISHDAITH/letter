@@ -538,3 +538,174 @@ body {
   .gallery-print--portrait:nth-child(odd) > button,
   .gallery-print--landscape:nth-child(even) > button { transform: none; }
 }
+
+
+/* Folio III: three hand-tied bouquets, composed as a matched stationery set. */
+.bouquet-folio {
+  background-color: #eee2cc;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(255,249,236,.68), transparent 42%),
+    radial-gradient(ellipse at 88% 92%, rgba(164,93,97,.07), transparent 40%),
+    linear-gradient(145deg, #f0e4d0, #e9dac0 58%, #f3e8d5);
+}
+.bouquet-folio__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+.bouquet-folio__card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 34rem;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 1.15rem 1.1rem 1.25rem;
+  border: 1px solid rgba(152,107,67,.42);
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255,249,236,.86), transparent 62%),
+    linear-gradient(150deg, #fbf2e4, #ead9c1);
+  box-shadow: 0 14px 32px rgba(58,39,25,.09), inset 0 0 0 4px rgba(255,249,236,.32);
+}
+.bouquet-folio__card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  border: 1px solid rgba(152,107,67,.18);
+}
+.bouquet-folio__card--sunflowers {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(229,185,79,.15), transparent 62%),
+    linear-gradient(150deg, #fff8e8, #eee0c2);
+}
+.bouquet-folio__card--roses {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(164,93,97,.12), transparent 62%),
+    linear-gradient(150deg, #fbf0e8, #ead7ca);
+}
+.bouquet-folio__card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  color: #986b43;
+}
+.bouquet-folio__number {
+  font-family: Georgia, serif;
+  font-size: .68rem;
+  letter-spacing: .22em;
+}
+.bouquet-folio__label {
+  font-size: .56rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+.bouquet-folio__art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(100%, 25rem);
+  height: clamp(16rem, 29vw, 20rem);
+  margin: .7rem auto .25rem;
+  overflow: visible;
+  filter: drop-shadow(0 9px 9px rgba(76,54,34,.09));
+}
+.bouquet-folio__copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  margin-top: auto;
+  padding: .2rem .6rem .35rem;
+  text-align: center;
+}
+.bouquet-folio__copy p {
+  max-width: 34ch;
+  margin-inline: auto;
+}
+.bouquet-folio__tag {
+  position: relative;
+  z-index: 1;
+  margin-top: .45rem;
+  padding: .2rem .85rem;
+  border: 1px solid rgba(152,107,67,.28);
+  background: rgba(255,249,236,.52);
+  color: #85514d;
+  font-size: 1rem;
+  transform: rotate(-1deg);
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .bouquet-folio__grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; }
+  .bouquet-folio__card:last-child { grid-column: 1 / -1; width: min(100%, 31rem); justify-self: center; }
+  .bouquet-folio__art { height: clamp(16rem, 34vw, 19rem); }
+}
+@media (min-width: 1024px) {
+  .bouquet-folio__grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.35rem; }
+  .bouquet-folio__card { min-height: 37rem; padding: 1.25rem 1rem 1.5rem; }
+  .bouquet-folio__art { height: 19rem; }
+}
+@media (max-width: 420px) {
+  .bouquet-folio__card { min-height: 31rem; padding-inline: .8rem; }
+  .bouquet-folio__art { height: 16rem; }
+}
+
+/* Folio IV: strict editorial contact sheet with intact image compositions. */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-auto-flow: row;
+  align-items: stretch;
+  gap: 1rem;
+}
+.gallery-print {
+  min-width: 0;
+  height: 100%;
+}
+.gallery-print--hero,
+.gallery-print--side,
+.gallery-print--standard {
+  grid-column: auto;
+  grid-row: auto;
+}
+.gallery-print__button {
+  min-height: 100%;
+}
+.gallery-print__image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(233,217,188,.7), rgba(246,235,221,.8)),
+    #e9d9bc;
+}
+.gallery-print__image img {
+  object-fit: contain !important;
+}
+.gallery-print__tape {
+  transform: translateX(-50%) rotate(-2deg);
+  box-shadow: 0 2px 4px rgba(33,23,17,.08);
+}
+@media (min-width: 640px) {
+  .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem; }
+  .gallery-print--hero { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(12,minmax(0,1fr));
+    grid-auto-rows: minmax(130px,auto);
+    gap: 1.2rem;
+  }
+  .gallery-print--hero { grid-column: span 7; grid-row: span 2; }
+  .gallery-print--side { grid-column: span 5; }
+  .gallery-print--standard { grid-column: span 4; }
+  .gallery-print--hero .gallery-print__image { aspect-ratio: 4 / 5 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-print__button { transition: none !important; }
+}
