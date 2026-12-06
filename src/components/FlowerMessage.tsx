@@ -18,6 +18,12 @@ const flowerVariant: Record<Exclude<FlowerKind, "rose">, "tulip" | "sunflower"> 
 };
 
 export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
+  const cardStyle = activeFlower === "tulip"
+    ? "flower-note-tulip rotate-[-0.25deg]"
+    : activeFlower === "sunflower"
+      ? "flower-note-sunflower rotate-[0.2deg]"
+      : "flower-note-rose rotate-[-0.15deg]";
+
   return (
     <div className="mx-auto min-h-[132px] w-full max-w-md" aria-live="polite">
       <AnimatePresence mode="wait">
@@ -30,7 +36,7 @@ export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
             exit={{ opacity: 0, y: -7, rotate: 0.35, scale: 0.985 }}
             transition={{ duration: 0.32, ease: "easeOut" }}
             aria-label={FLOWER_MESSAGES[activeFlower].title}
-            className="relative overflow-hidden rounded-sm border border-[#986B43]/45 bg-[#FFF9EC] px-5 py-5 text-left shadow-[0_14px_34px_rgba(33,23,17,0.1)] sm:px-6"
+            className={`relative overflow-hidden px-5 py-5 text-left shadow-[0_14px_34px_rgba(33,23,17,0.1)] sm:px-6 ${cardStyle}`}
           >
             <div
               aria-hidden="true"
@@ -62,7 +68,7 @@ export function FlowerMessage({ activeFlower, onClose }: FlowerMessageProps) {
                 </p>
               </div>
               {activeFlower === "rose" ? (
-                <RoseCornerIllustration className="h-12 w-12 shrink-0" />
+                <PressedFlower variant="rose" className="shrink-0 py-0" />
               ) : (
                 <PressedFlower
                   variant={flowerVariant[activeFlower]}
