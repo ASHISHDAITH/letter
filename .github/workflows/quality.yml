@@ -42,13 +42,16 @@ jobs:
           import { readFileSync } from "node:fs";
           for (const file of ["test-results/npm-audit-all.json", "test-results/npm-audit-production.json"]) {
             const report = JSON.parse(readFileSync(file, "utf8"));
-            console.log(`\\n${file}: ${report.metadata?.vulnerabilities?.total ?? "unknown"} total advisories`);
+            console.log(`\n${file}: ${report.metadata?.vulnerabilities?.total ?? "unknown"} total advisories`);
             for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
               const via = item.via.map((entry) => typeof entry === "string" ? entry : entry.title).join("; ");
               console.log(`- ${name}: ${item.severity}; direct=${item.isDirect}; range=${item.range}; fix=${JSON.stringify(item.fixAvailable)}; ${via}`);
             }
           }
           NODE
+
+      - name: Enforce the captured security audit
+        run: npm audit --audit-level=moderate
 
       - name: ESLint
         run: npm run lint
