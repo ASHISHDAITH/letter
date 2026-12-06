@@ -69,11 +69,13 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
         </motion.p>
 
         {/* Physical Parchment Envelope */}
+        <div className="heirloom-margin-note mb-1 -rotate-2 text-base sm:text-lg">sealed with a little love · est. always</div>
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="relative mt-10 w-full max-w-[470px]"
+          data-envelope="heirloom"
         >
           {/* Emerging antique letter preview sheet inside envelope */}
           <motion.div
