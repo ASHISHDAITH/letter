@@ -274,7 +274,7 @@ export function VinylMusicPlayer() {
               <div className="relative z-10 mt-3 overflow-hidden rounded-xs border border-[#986B43]/35 bg-[#211711]">
                 <iframe
                   ref={iframeRef}
-                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&enablejsapi=1&rel=0&playsinline=1`}
+                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&enablejsapi=1&origin=${encodeURIComponent(typeof window !== "undefined" ? window.location.origin : "")}&rel=0&playsinline=1`}
                   title="Glue Song by beabadoobee — Official YouTube Player"
                   allow="autoplay; encrypted-media; picture-in-picture"
                   allowFullScreen
