@@ -120,7 +120,8 @@ export function PhotoArchive() {
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                      loading={index < 6 ? "eager" : "lazy"}
+                      loading="lazy"
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       style={{ objectPosition: photo.focalPoint }}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
