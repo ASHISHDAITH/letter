@@ -81,6 +81,8 @@ function ReelCard({ video, featured = false }: ReelCardProps) {
             loop
             preload="metadata"
             onEnded={() => setIsPlaying(false)}
+            onPause={() => setIsPlaying(false)}
+            onPlay={() => setIsPlaying(true)}
             onError={() => setHasError(true)}
             onClick={togglePlay}
             className="h-full w-full cursor-pointer object-cover"

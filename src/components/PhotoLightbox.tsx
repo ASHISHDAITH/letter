@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GalleryPhoto } from "@/data/gallery";
@@ -19,21 +19,44 @@ export function PhotoLightbox({
   onNavigate,
 }: PhotoLightboxProps) {
   const isOpen = activeIndex !== null && photos[activeIndex] !== undefined;
-  const activePhoto = isOpen ? photos[activeIndex] : null;
+  const activePhoto = isOpen && activeIndex !== null ? photos[activeIndex] : null;
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
 
     const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
         onClose();
-      } else if (e.key === "ArrowRight") {
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
         onNavigate((activeIndex + 1) % photos.length);
-      } else if (e.key === "ArrowLeft") {
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
         onNavigate((activeIndex - 1 + photos.length) % photos.length);
+      } else if (event.key === "Tab") {
+        const dialog = document.getElementById("photo-lightbox-dialog");
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -41,6 +64,7 @@ export function PhotoLightbox({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
     };
   }, [isOpen, activeIndex, photos.length, onClose, onNavigate]);
 
@@ -48,9 +72,11 @@ export function PhotoLightbox({
     <AnimatePresence>
       {isOpen && activePhoto && activeIndex !== null && (
         <motion.div
+          id="photo-lightbox-dialog"
           role="dialog"
           aria-modal="true"
-          aria-label={`Photograph viewer: ${activePhoto.archiveLabel}`}
+          aria-labelledby="photo-lightbox-title"
+          aria-describedby={activePhoto.note ? "photo-lightbox-note" : undefined}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -58,8 +84,8 @@ export function PhotoLightbox({
           onClick={onClose}
           className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#211711]/92 p-4 backdrop-blur-md sm:p-8"
         >
-          {/* Close button */}
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close photograph viewer"
@@ -68,11 +94,10 @@ export function PhotoLightbox({
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Previous button */}
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={(event) => {
+              event.stopPropagation();
               onNavigate((activeIndex - 1 + photos.length) % photos.length);
             }}
             aria-label="Previous photograph"
@@ -81,11 +106,10 @@ export function PhotoLightbox({
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Next button */}
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
+            onClick={(event) => {
+              event.stopPropagation();
               onNavigate((activeIndex + 1) % photos.length);
             }}
             aria-label="Next photograph"
@@ -94,14 +118,13 @@ export function PhotoLightbox({
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          {/* Image container */}
           <motion.div
             key={activePhoto.id}
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.25 }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
             className="relative flex max-h-[88dvh] max-w-4xl flex-col items-center"
           >
             <div className="overflow-hidden rounded-sm border border-[#D8C19B]/35 bg-[#FFF9EC] p-2 shadow-2xl sm:p-3">
@@ -114,17 +137,16 @@ export function PhotoLightbox({
             </div>
 
             <div className="mt-4 flex flex-col items-center gap-1 text-center">
-              <p className="font-hand text-xl text-[#F2E9D9] sm:text-2xl">
+              <p id="photo-lightbox-title" className="font-hand text-xl text-[#F2E9D9] sm:text-2xl">
                 {activePhoto.archiveLabel}
               </p>
               {activePhoto.note && (
-                <p className="font-serif text-sm italic text-[#D8C19B]">
+                <p id="photo-lightbox-note" className="font-serif text-sm italic text-[#D8C19B]">
                   {activePhoto.note}
                 </p>
               )}
-              <p className="mt-1 text-[11px] tracking-[0.22em] text-[#D8C19B]/70 uppercase">
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(photos.length).padStart(2, "0")}
+              <p aria-live="polite" className="mt-1 text-[11px] tracking-[0.22em] text-[#D8C19B]/70 uppercase">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </p>
             </div>
           </motion.div>

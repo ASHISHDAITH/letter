@@ -61,6 +61,7 @@ export function PhotoArchive() {
         </motion.div>
 
         {/* Pinterest-inspired Editorial Masonry */}
+        <p className="heirloom-margin-note mx-auto mt-8 max-w-lg -rotate-1 text-center text-xl sm:text-2xl">little pieces of us, pressed between pages ♡</p>
         <div className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 sm:gap-7">
           {visiblePhotos.map((photo, index) => {
             const isPolaroid = photo.frame === "polaroid";
@@ -120,7 +121,8 @@ export function PhotoArchive() {
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                      loading={index < 6 ? "eager" : "lazy"}
+                      loading="lazy"
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       style={{ objectPosition: photo.focalPoint }}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
