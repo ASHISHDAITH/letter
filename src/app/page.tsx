@@ -12,6 +12,7 @@ import { MainLetter } from "@/components/MainLetter";
 import { HandwrittenNote } from "@/components/HandwrittenNote";
 import { FinalPage } from "@/components/FinalPage";
 import { PressedFlower } from "@/components/PressedFlower";
+import { RoseCornerIllustration } from "@/components/RoseDecorations";
 
 export default function ArchiveExperiencePage() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
