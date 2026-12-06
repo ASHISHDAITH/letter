@@ -55,7 +55,6 @@ async function checkGallery(page, width) {
 
   const photoButton = page.locator("#photo-archive .gallery-print button").first();
   await photoButton.click();
-  const dialog = page.getByRole("dialog", { name: /No\. 01|Maroon/ });
   await page.locator("#photo-lightbox-dialog").waitFor({ state: "visible" });
   const firstTitle = await page.locator("#photo-lightbox-title").innerText();
   await page.getByRole("button", { name: "Next photograph" }).click();
