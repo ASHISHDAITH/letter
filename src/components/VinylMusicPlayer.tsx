@@ -36,7 +36,7 @@ export function VinylMusicPlayer() {
     if (!win) return;
     win.postMessage(
       JSON.stringify({ event: "command", func, args: [] }),
-      "*"
+      YOUTUBE_ORIGIN
     );
   };
 
