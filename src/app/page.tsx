@@ -86,6 +86,12 @@ export default function ArchiveExperiencePage() {
                       Videos
                     </a>
                     <a
+                      href="#garden-interlude"
+                      className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
+                    >
+                      Botanicals
+                    </a>
+                    <a
                       href="#main-letter"
                       className="whitespace-nowrap py-1 transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
                     >
@@ -107,6 +113,33 @@ export default function ArchiveExperiencePage() {
                   transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <FlowerBouquet />
+                  <section id="garden-interlude" className="relative overflow-hidden bg-[#EEE2CC] px-5 py-16 sm:px-8 sm:py-20">
+                    <div aria-hidden="true" className="paper-grain pointer-events-none absolute inset-0 opacity-70" />
+                    <div className="relative mx-auto max-w-4xl">
+                      <p className="text-center text-[10px] uppercase tracking-[0.28em] text-[#89917A]">Folio III · A tiny botanical study</p>
+                      <h2 className="mt-3 text-center font-display text-3xl text-[#211711] sm:text-4xl">Things that bloom when I think of you</h2>
+                      <p className="mx-auto mt-3 max-w-xl text-center font-serif text-base italic text-[#38251D]/80 sm:text-lg">A small pressed-garden page, with a note tucked beside each flower.</p>
+                      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <article className="rounded-sm border border-[#986B43]/35 bg-[#F6EBDD]/85 p-5 text-center shadow-[0_12px_30px_rgba(33,23,17,.08)]">
+                          <RoseCornerIllustration className="mx-auto h-20 w-20" />
+                          <h3 className="mt-3 font-hand text-2xl text-[#713E43]">The rose</h3>
+                          <p className="mt-1 font-serif text-sm italic text-[#38251D]/80">For the little moments worth keeping.</p>
+                        </article>
+                        <article className="rounded-sm border border-[#986B43]/35 bg-[#F6EBDD]/85 p-5 text-center shadow-[0_12px_30px_rgba(33,23,17,.08)]">
+                          <PressedFlower variant="tulip" className="my-1" />
+                          <h3 className="font-hand text-2xl text-[#713E43]">The tulip</h3>
+                          <p className="mt-1 font-serif text-sm italic text-[#38251D]/80">For soft beginnings and gentle days.</p>
+                        </article>
+                        <article className="rounded-sm border border-[#986B43]/35 bg-[#F6EBDD]/85 p-5 text-center shadow-[0_12px_30px_rgba(33,23,17,.08)]">
+                          <PressedFlower variant="sunflower" className="my-1" />
+                          <h3 className="font-hand text-2xl text-[#713E43]">The sunflower</h3>
+                          <p className="mt-1 font-serif text-sm italic text-[#38251D]/80">For the light you bring to ordinary afternoons.</p>
+                        </article>
+                      </div>
+                      <div className="mt-5 flex justify-center"><PressedFlower variant="trio" /></div>
+                      <p className="heirloom-margin-note text-center text-xl sm:text-2xl">pressed with care, kept with love ♡</p>
+                    </div>
+                  </section>
                   <div className="bg-[#F2E9D9]">
                     <PressedFlower variant="tulip" />
                   </div>

@@ -148,6 +148,28 @@ export function PhotoArchive() {
           })}
         </div>
 
+
+        <div className="mx-auto mt-8 flex max-w-xl flex-col items-center gap-3">
+          <p className="heirloom-margin-note -rotate-1 text-xl sm:text-2xl">a little drawer of the moments I keep ♡</p>
+          <details className="group w-full max-w-md rounded-sm border border-[#986B43]/45 bg-[#F6EBDD]/80 p-4 shadow-[0_10px_28px_rgba(33,23,17,.08)]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-hand text-xl text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43]">
+              <span>Open the keepsake drawer</span>
+              <span aria-hidden="true" className="transition-transform group-open:rotate-45">＋</span>
+            </summary>
+            <p className="mt-2 font-serif text-sm italic text-[#38251D]/75">A few little things, gathered from this archive.</p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {GALLERY_PHOTOS.filter((photo) => photo.featured).slice(0, 4).map((photo) => (
+                <button key={photo.id} type="button" onClick={() => { setShowAll(true); setLightboxIndex(GALLERY_PHOTOS.filter((item) => item.featured).findIndex((item) => item.id === photo.id)); }} className="group/item flex items-center gap-2 rounded-sm border border-[#986B43]/25 bg-[#FFF9EC] p-2 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]">
+                  <span className="relative h-12 w-10 shrink-0 overflow-hidden bg-[#E9D9BC]">
+                    <Image src={photo.src} alt="" fill sizes="40px" className="object-cover" />
+                  </span>
+                  <span className="min-w-0 font-hand text-sm leading-tight text-[#38251D]">{photo.archiveLabel}</span>
+                </button>
+              ))}
+            </div>
+          </details>
+        </div>
+
         {/* Toggle Full Archive */}
         <div className="mt-10 flex justify-center">
           <button
