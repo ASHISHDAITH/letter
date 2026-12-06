@@ -46,7 +46,7 @@ export function MainLetter() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto max-w-[760px]"
+        className="letter-stack relative z-10 mx-auto max-w-[760px]"
       >
         <VintageLetterPaper
           showFoldCreases
@@ -145,7 +145,7 @@ export function MainLetter() {
             </p>
 
             {MAIN_LETTER_COPY.paragraphs.slice(0, 7).map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+              <p key={idx} className={idx === 1 ? "letter-ink__breath" : idx === 5 ? "letter-ink__underline" : undefined}>{paragraph}</p>
             ))}
 
             {/* Gentle mid-letter folio marker like turning a leaf */}
@@ -159,7 +159,7 @@ export function MainLetter() {
             </div>
 
             {MAIN_LETTER_COPY.paragraphs.slice(7).map((paragraph, idx) => (
-              <p key={idx + 7}>{paragraph}</p>
+              <p key={idx + 7} className={idx === 2 ? "letter-ink__aside" : undefined}>{paragraph}</p>
             ))}
 
             <p className="rose-wash rounded-r-sm border-l-2 border-[#713E43]/55 px-5 py-3 font-semibold text-[#211711]">
