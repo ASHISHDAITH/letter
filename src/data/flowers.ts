@@ -21,16 +21,16 @@ export const BOUQUET_COPY = {
 
 export const FLOWER_MESSAGES: Record<FlowerKind, { title: string; note: string }> = {
   tulip: {
-    title: "For the tulips",
-    note: "For the little joys, the gentle moments, and all the beautiful things still waiting for you.",
+    title: "A note for the tulips",
+    note: "Little tulips for you, Bhambya. A reminder that beautiful things can grow quietly, one small day at a time. I hope you always find reasons to bloom, even on ordinary days.",
   },
   sunflower: {
-    title: "For the sunflowers",
-    note: "For your smile, your warmth, and all the light you bring into an ordinary afternoon.",
+    title: "A note for the sunflowers",
+    note: "A little sunflower for my favourite girl. I hope your days are filled with warm sunlight, unexpected smiles, and little things that make your heart happy.",
   },
   rose: {
     title: "A quiet rose",
-    note: "For all the soft little moments that deserve to stay.",
+    note: "For all the soft little moments that deserve to stay. Some flowers are beautiful because of how they look. Some memories are beautiful because of how they make us feel.",
   },
 };
 
