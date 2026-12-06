@@ -345,3 +345,143 @@ body {
 @media print {
   .letter-stack::before { display: none !important; }
 }
+
+
+/* Complete correspondence archive: tactile index, herbarium spread and cotton-stock paper. */
+.archive-index {
+  border: 1px solid rgba(152,107,67,.42);
+  background:
+    linear-gradient(135deg, rgba(255,249,236,.94), rgba(233,217,188,.92)),
+    repeating-linear-gradient(0deg, rgba(116,83,54,.025) 0 1px, transparent 1px 5px);
+  box-shadow: 0 8px 22px rgba(33,23,17,.09), inset 0 0 0 3px rgba(255,249,236,.35);
+}
+.archive-index__link {
+  border-right: 1px solid rgba(152,107,67,.18);
+}
+.archive-index__link:last-child { border-right: 0; }
+.herbarium-grid { grid-template-columns: minmax(0,1fr); }
+.specimen-sheet {
+  border: 1px solid rgba(152,107,67,.42);
+  background-color: #f6ebdd;
+  box-shadow: 0 12px 28px rgba(33,23,17,.09), inset 0 0 24px rgba(152,107,67,.08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.specimen-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(152,107,67,.18);
+  pointer-events: none;
+}
+.specimen-sheet--tulip {
+  min-height: 410px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(164,93,97,.16), transparent 58%),
+    linear-gradient(155deg,#fff8ee,#f1e1d1);
+}
+.specimen-sheet--sunflower,
+.specimen-sheet--rose {
+  min-height: 195px;
+}
+.specimen-sunflower {
+  background:
+    radial-gradient(ellipse at 50% 26%, rgba(229,185,79,.24), transparent 58%),
+    linear-gradient(155deg,#fff9e8,#efe0bc);
+}
+.specimen-rose {
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(164,93,97,.17), transparent 55%),
+    linear-gradient(155deg,#fbf0e8,#ead7ca);
+}
+.specimen-sheet.is-selected {
+  box-shadow: 0 18px 34px rgba(33,23,17,.14), inset 0 0 28px rgba(152,107,67,.12);
+  border-color: rgba(113,62,67,.65);
+}
+.herbarium-specimen__art { height: 6rem; }
+.herbarium-specimen__art--large { height: 13rem; }
+.herbarium-specimen__art--large > div { transform: scale(1.7); }
+.specimen-note {
+  border: 1px solid rgba(152,107,67,.38);
+  box-shadow: 0 10px 26px rgba(33,23,17,.08);
+}
+.specimen-tulip-note { background: #fbf0e8; border-left: 3px solid #c58b91; }
+.specimen-sunflower-note { background: #fff7df; border-left: 3px solid #d5a83d; }
+.specimen-rose-note { background: #f8eae5; border-left: 3px solid #a45d61; }
+
+/* More natural pen behaviour: enable the contextual alternates supplied by Caveat. */
+.heirloom-letter .letter-ink {
+  font-variant-ligatures: contextual common-ligatures;
+  font-feature-settings: "calt" 1, "liga" 1;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+  line-height: 1.88;
+}
+.heirloom-letter .letter-ink > p {
+  max-width: 58ch;
+}
+.heirloom-letter .letter-ink > p:nth-of-type(3n + 2) {
+  max-width: 55ch;
+}
+.heirloom-letter .letter-ink > p:nth-of-type(4n + 1) {
+  padding-left: .12em;
+}
+.heirloom-letter .letter-ink > p:first-of-type {
+  font-size: clamp(1.9rem, 4vw, 2.35rem);
+  line-height: 1.2;
+}
+.heirloom-letter .letter-ink > p:last-of-type {
+  color: #713e43;
+}
+
+/* Cotton-stock fibres and subtle fold pressure, kept behind readable content. */
+.heirloom-letter {
+  position: relative;
+  background-color: #f7eddb;
+  background-image:
+    radial-gradient(ellipse at 2% 4%, rgba(107,64,35,.24), transparent 17%),
+    radial-gradient(ellipse at 98% 6%, rgba(107,64,35,.2), transparent 17%),
+    radial-gradient(ellipse at 0% 98%, rgba(107,64,35,.21), transparent 19%),
+    radial-gradient(ellipse at 100% 100%, rgba(107,64,35,.23), transparent 18%),
+    repeating-linear-gradient(0deg, rgba(116,83,54,.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(91deg, rgba(116,83,54,.018) 0 1px, transparent 1px 7px),
+    linear-gradient(135deg, #fbf4e7, #f0e1c8 52%, #f8efdf);
+  box-shadow:
+    inset 0 0 0 1px rgba(112,76,45,.24),
+    inset 0 0 28px rgba(106,66,36,.2),
+    inset 0 0 76px rgba(123,83,49,.1),
+    0 3px 0 rgba(125,88,53,.13),
+    0 8px 0 rgba(125,88,53,.07),
+    0 28px 76px rgba(45,30,20,.17);
+}
+.heirloom-letter .paper-crease-top {
+  opacity: .34;
+  filter: blur(.35px);
+}
+.burnt-paper-edge::before {
+  background:
+    radial-gradient(ellipse at 1% 2%, rgba(91,53,27,.34), transparent 12%),
+    radial-gradient(ellipse at 99% 1%, rgba(91,53,27,.31), transparent 11%),
+    radial-gradient(ellipse at 0% 99%, rgba(91,53,27,.32), transparent 13%),
+    radial-gradient(ellipse at 100% 100%, rgba(91,53,27,.34), transparent 13%),
+    linear-gradient(90deg, rgba(105,65,34,.18), transparent 6%, transparent 94%, rgba(105,65,34,.17)),
+    linear-gradient(180deg, rgba(105,65,34,.16), transparent 7%, transparent 93%, rgba(105,65,34,.17));
+  opacity: .82;
+  mix-blend-mode: multiply;
+}
+@media (min-width: 640px) {
+  .herbarium-grid { grid-template-columns: minmax(0,1.15fr) minmax(250px,.85fr); }
+  .specimen-sheet--tulip { grid-row: span 2; }
+}
+@media (max-width: 420px) {
+  .archive-index { padding-inline: .5rem; }
+  .archive-index__link { border-right: 0; }
+  .archive-index__link span:last-child { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specimen-sheet { transition: none; }
+}
+@media print {
+  .archive-index { display: none !important; }
+  .letter-stack::before { display: none !important; }
+}
