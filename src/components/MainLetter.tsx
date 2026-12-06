@@ -51,7 +51,7 @@ export function MainLetter() {
         <VintageLetterPaper
           showFoldCreases
           cornerNote="one of my favourite pages — kept gently for you."
-          className="print-only-letter px-6 py-12 sm:px-14 sm:py-20"
+          className="print-only-letter heirloom-letter px-6 py-12 sm:px-14 sm:py-20"
         >
           {/* Interactive botanical rose in top-left corner */}
           <div className="no-print absolute top-2 left-2 z-20 sm:top-3 sm:left-3">
@@ -108,6 +108,11 @@ export function MainLetter() {
             className="pointer-events-none absolute bottom-20 left-6 rotate-15 scale-75 opacity-50"
           />
 
+          {/* Handmade margin annotation */}
+          <div className="heirloom-margin-note pointer-events-none absolute right-5 top-9 hidden -rotate-6 text-lg sm:block">
+            a little piece of my heart ♡
+          </div>
+
           {/* Page Folio Marker */}
           <div className="mb-8 flex items-center justify-between border-b border-[#986B43]/35 pb-4 pl-16 text-[11px] uppercase tracking-[0.24em] text-[#986B43] sm:pl-20">
             <span>Folio V · The Letter</span>
@@ -134,7 +139,7 @@ export function MainLetter() {
           <BotanicalDivider className="my-8" />
 
           {/* Handwritten Fountain-Pen Letter Body */}
-          <div className="mx-auto max-w-[60ch] space-y-6 font-letter text-[17.5px] leading-[1.92] text-[#38251D] sm:text-[19.5px] sm:leading-[1.98]">
+          <div className="letter-ink mx-auto max-w-[60ch] space-y-6 text-[18px] sm:text-[20px]">
             <p className="font-hand text-3xl font-semibold text-[#211711] sm:text-4xl">
               {MAIN_LETTER_COPY.salutation}
             </p>
@@ -157,7 +162,7 @@ export function MainLetter() {
               <p key={idx + 7}>{paragraph}</p>
             ))}
 
-            <p className="border-l-2 border-[#713E43]/55 pl-5 font-semibold text-[#211711]">
+            <p className="rose-wash rounded-r-sm border-l-2 border-[#713E43]/55 px-5 py-3 font-semibold text-[#211711]">
               {MAIN_LETTER_COPY.highlightedLine}
             </p>
 
