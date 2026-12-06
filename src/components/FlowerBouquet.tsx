@@ -123,6 +123,7 @@ export function FlowerBouquet() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: 0.25 + index * 0.06 }}
                     aria-label={spot.label}
+                    aria-controls="flower-note"
                     aria-pressed={isActive}
                     style={{
                       left: `${spot.xPercent}%`,
@@ -165,6 +166,7 @@ export function FlowerBouquet() {
                   setSelectedId(null);
                   setSelectedKind((prev) => (prev === "tulip" ? null : "tulip"));
                 }}
+                aria-controls="flower-note"
                 aria-pressed={selectedKind === "tulip"}
                 className={`rounded-full border px-4 py-1.5 text-xs tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43] ${
                   selectedKind === "tulip"
@@ -182,6 +184,7 @@ export function FlowerBouquet() {
                     prev === "sunflower" ? null : "sunflower"
                   );
                 }}
+                aria-controls="flower-note"
                 aria-pressed={selectedKind === "sunflower"}
                 className={`rounded-full border px-4 py-1.5 text-xs tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43] ${
                   selectedKind === "sunflower"
@@ -197,6 +200,7 @@ export function FlowerBouquet() {
                   setSelectedId(null);
                   setSelectedKind((prev) => (prev === "rose" ? null : "rose"));
                 }}
+                aria-controls="flower-note"
                 aria-pressed={selectedKind === "rose"}
                 className={`rounded-full border px-4 py-1.5 text-xs tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#713E43] ${
                   selectedKind === "rose"
