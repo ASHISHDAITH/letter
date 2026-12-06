@@ -2,12 +2,8 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { RosePetal } from "./RoseDecorations";
+import { RosePetal, RoseCornerIllustration } from "./RoseDecorations";
 
-/**
- * A tiny folded paper slip tucked partly behind the main letter.
- * Opens gently when clicked to reveal a quiet extra thought.
- */
 export function SecretNote() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -18,33 +14,54 @@ export function SecretNote() {
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
-          className="group relative inline-flex items-center gap-2.5 rounded-b-sm border border-t-0 border-[#986B43]/45 bg-[#E9D9BC] px-5 py-3 text-left shadow-[0_10px_24px_rgba(33,23,17,0.1)] transition-all hover:bg-[#F6EBDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]"
+          aria-controls="secret-letter-content"
+          aria-label={isOpen ? "Refold the hidden letter" : "Unfold the hidden letter"}
+          className="group relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-b-sm border border-t-0 border-[#986B43]/45 bg-[#E9D9BC] px-4 py-3 text-left shadow-[0_10px_24px_rgba(33,23,17,0.1)] transition-colors hover:bg-[#F6EBDD] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43] sm:px-5"
         >
           <RosePetal
             tone="burgundy"
-            className="h-4 w-4 -rotate-12 opacity-75 transition-transform group-hover:rotate-0"
+            className="h-4 w-4 shrink-0 -rotate-12 opacity-75 transition-transform group-hover:rotate-0"
           />
-          <span className="font-hand text-xl text-[#38251D] sm:text-2xl">
+          <span className="min-w-0 font-hand text-lg text-[#38251D] sm:text-2xl">
             Something I almost forgot to write...
           </span>
-          <span className="text-[10px] uppercase tracking-[0.18em] text-[#713E43]">
-            {isOpen ? "Fold" : "Unfold"}
+          <span className="shrink-0 text-[9px] uppercase tracking-[0.16em] text-[#713E43] sm:text-[10px]">
+            {isOpen ? "Refold" : "Unfold"}
           </span>
         </button>
 
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -6, height: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              id="secret-letter-content"
+              initial={{ opacity: 0, height: 0, y: -5 }}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={{ opacity: 0, height: 0, y: -5 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="w-full overflow-hidden"
             >
-              <div className="vintage-letter-paper burnt-paper-edge relative mt-2 rounded-xs border border-[#986B43]/45 px-6 py-5 sm:px-8 sm:py-6">
-                <p className="font-letter text-lg leading-[1.85] text-[#38251D] sm:text-xl">
-                  &ldquo;Among all the things I could have given you, I wanted to give you something that lets you see how carefully I remember the little things.&rdquo;
-                </p>
+              <div className="relative mt-2 overflow-hidden rounded-xs border border-[#986B43]/45 bg-[#F7EDDB] px-6 py-6 shadow-[0_12px_28px_rgba(33,23,17,.1)] sm:px-8 sm:py-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_8%_8%,rgba(152,107,67,.16),transparent_38%),radial-gradient(ellipse_at_95%_92%,rgba(164,93,97,.1),transparent_36%)]"
+                />
+                <motion.div
+                  aria-hidden="true"
+                  initial={{ rotateX: -72, opacity: 0.4 }}
+                  animate={{ rotateX: 0, opacity: 1 }}
+                  transition={{ duration: 0.55, ease: "easeOut" }}
+                  className="pointer-events-none absolute inset-x-0 top-0 h-7 origin-top border-b border-[#986B43]/20 bg-[#E9D9BC]/55"
+                  style={{ transformPerspective: 700 }}
+                />
+                <div className="relative z-[1]">
+                  <p className="font-hand text-[22px] leading-[1.5] text-[#38251D] sm:text-2xl">
+                    “Among all the things I could have given you, I wanted to give you something that lets you see how carefully I remember the little things.”
+                  </p>
+                  <div className="mt-3 flex items-end justify-between gap-4">
+                    <p className="font-hand text-lg text-[#713E43]">just one more little thought, Ash ♡</p>
+                    <RoseCornerIllustration className="h-14 w-14 shrink-0 opacity-75" />
+                  </div>
+                </div>
               </div>
             </motion.div>
           )}
