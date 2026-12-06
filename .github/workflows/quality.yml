@@ -38,8 +38,19 @@ jobs:
       - name: TypeScript
         run: npx tsc --noEmit
 
-      - name: Production build
-        run: npm run build
+      - name: Production build (retry transient font-provider failures)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if npm run build; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build attempt $attempt failed; retrying in 5 seconds."
+              sleep 5
+            fi
+          done
+          exit 1
 
       - name: Install browser test runner without changing the project lockfile
         run: npm install --no-save --package-lock=false playwright
