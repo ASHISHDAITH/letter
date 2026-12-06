@@ -74,7 +74,7 @@ export default function ArchiveExperiencePage() {
                         ["01", "Bouquet", "#bouquet-section"],
                         ["02", "Photographs", "#photo-archive"],
                         ["03", "Film", "#moving-memories"],
-                        ["04", "Botanicals", "#garden-interlude"],
+                        ["04", "Bouquets", "#garden-interlude"],
                         ["05", "Letter", "#main-letter"],
                       ].map(([number, label, href]) => (
                         <a key={number} href={href} className="archive-index__link group flex min-h-12 flex-col items-center justify-center px-1 py-1 text-[#38251D] transition-colors hover:text-[#713E43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#986B43]">
