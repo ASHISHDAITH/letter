@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { GALLERY_COPY, GALLERY_PHOTOS } from "@/data/gallery";
@@ -10,6 +10,22 @@ import { HandwrittenAnnotation } from "./HandwrittenAnnotation";
 export function PhotoArchive() {
   const [showAll, setShowAll] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const archiveContentRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const content = archiveContentRef.current;
+    if (!content) return;
+
+    if (lightboxIndex !== null) {
+      content.setAttribute("inert", "");
+      content.setAttribute("aria-hidden", "true");
+    }
+
+    return () => {
+      content.removeAttribute("inert");
+      content.removeAttribute("aria-hidden");
+    };
+  }, [lightboxIndex]);
 
   const visiblePhotos = useMemo(
     () => (showAll ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter((photo) => photo.featured)),
@@ -35,7 +51,7 @@ export function PhotoArchive() {
       className="relative w-full overflow-hidden bg-[#F2E9D9] px-5 py-16 sm:px-8 sm:py-24"
     >
       <div aria-hidden="true" className="paper-grain pointer-events-none absolute inset-0 opacity-80" />
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div ref={archiveContentRef} className="relative z-10 mx-auto max-w-6xl">
         <motion.header
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +92,6 @@ export function PhotoArchive() {
                 <button
                   type="button"
                   onClick={() => openVisiblePhoto(photo.id)}
-                  aria-label={`Open photograph: ${photo.archiveLabel}`}
                   className="gallery-print__button group relative flex h-full w-full flex-col rounded-sm border border-[#986B43]/35 bg-[#F8F0E3] p-2.5 text-left shadow-[0_10px_28px_rgba(33,23,17,.09)] transition-shadow duration-300 hover:shadow-[0_16px_34px_rgba(33,23,17,.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43] sm:p-3"
                 >
                   {photo.frame === "polaroid" && (
