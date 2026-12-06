@@ -12,7 +12,6 @@ import { MainLetter } from "@/components/MainLetter";
 import { HandwrittenNote } from "@/components/HandwrittenNote";
 import { FinalPage } from "@/components/FinalPage";
 import { PressedFlower } from "@/components/PressedFlower";
-import { RoseCornerIllustration } from "@/components/RoseDecorations";
 import { FLOWER_MESSAGES, FlowerKind } from "@/data/flowers";
 
 export default function ArchiveExperiencePage() {
