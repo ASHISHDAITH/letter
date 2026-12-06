@@ -4,10 +4,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FINAL_FLOWER_WISH, PS_NOTE_COPY } from "@/data/memories";
 import { MiniTulipSunflower } from "./BotanicalMotifs";
+import { RoseBotanicalBorder, RosePetal } from "./RoseDecorations";
 
 export function HandwrittenNote() {
   return (
-    <div className="relative w-full bg-[#F2E9D9] px-5 pb-20 pt-4 sm:px-8 sm:pb-28">
+    <div className="relative w-full bg-[#E9D9BC]/65 px-5 pb-20 pt-2 sm:px-8 sm:pb-28">
       <div
         aria-hidden="true"
         className="paper-grain pointer-events-none absolute inset-0"
@@ -21,20 +22,25 @@ export function HandwrittenNote() {
           whileInView={{ opacity: 1, y: 0, rotate: -1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mx-auto max-w-xl rounded-xs border border-[#D8C19B]/85 bg-[#FFF9EC] px-7 py-9 shadow-[0_16px_42px_rgba(33,23,17,0.09)] sm:px-11 sm:py-11"
+          className="vintage-letter-paper burnt-paper-edge relative mx-auto max-w-xl rounded-xs border border-[#986B43]/50 px-7 py-9 sm:px-11 sm:py-11"
         >
           {/* Delicate paper-slip tape corner */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-3 left-10 h-6 w-16 -rotate-3 border border-[#D8C19B]/40 bg-[#E8DDC9]/75"
+            className="pointer-events-none absolute -top-3 left-10 h-6 w-16 -rotate-3 border border-[#986B43]/35 bg-[#D8C19B]/75"
+          />
+          <RosePetal
+            tone="rose"
+            className="pointer-events-none absolute -bottom-2 right-8 rotate-12 opacity-70"
           />
 
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative z-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex-1">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-[#A98255]">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-[#986B43]">
                 {PS_NOTE_COPY.label}
               </p>
-              <p className="mt-3 font-hand text-2xl leading-[1.45] text-[#211711] sm:text-[28px]">
+              <RoseBotanicalBorder className="my-3 justify-start" />
+              <p className="font-hand text-2xl leading-[1.45] text-[#38251D] sm:text-[28px]">
                 {PS_NOTE_COPY.text}
               </p>
             </div>
@@ -64,9 +70,9 @@ export function HandwrittenNote() {
               />
               <path
                 d="M19 18C19 10 24 5 27 3C30 5 35 10 35 18C35 24 31.5 27 27 27C22.5 27 19 24 19 18Z"
-                fill="#F1D477"
-                fillOpacity="0.6"
-                stroke="#A98255"
+                fill="#E5B94F"
+                fillOpacity="0.62"
+                stroke="#986B43"
                 strokeWidth="1.1"
               />
               <path
@@ -85,10 +91,10 @@ export function HandwrittenNote() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.85 }}
-          className="mx-auto flex max-w-xl flex-col items-center gap-6 rounded-sm border border-[#D8C19B]/55 bg-[#E8DDC9]/50 px-7 py-10 text-center sm:flex-row sm:text-left sm:px-10"
+          className="relative mx-auto flex max-w-xl flex-col items-center gap-6 rounded-sm border border-[#986B43]/40 bg-[#F6EBDD]/85 px-7 py-10 text-center shadow-[0_14px_38px_rgba(33,23,17,0.08)] sm:flex-row sm:px-10 sm:text-left"
         >
           <MiniTulipSunflower className="shrink-0" />
-          <p className="font-hand text-2xl leading-[1.4] text-[#35261F] sm:text-[27px]">
+          <p className="font-hand text-2xl leading-[1.4] text-[#38251D] sm:text-[27px]">
             &ldquo;{FINAL_FLOWER_WISH.text}&rdquo;
           </p>
         </motion.section>

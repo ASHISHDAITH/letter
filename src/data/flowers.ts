@@ -1,4 +1,4 @@
-export type FlowerKind = "tulip" | "sunflower";
+export type FlowerKind = "tulip" | "sunflower" | "rose";
 
 export interface FlowerHotspot {
   id: string;
@@ -27,6 +27,10 @@ export const FLOWER_MESSAGES: Record<FlowerKind, { title: string; note: string }
   sunflower: {
     title: "For the sunflowers",
     note: "For your smile, your warmth, and all the light you bring into an ordinary afternoon.",
+  },
+  rose: {
+    title: "A quiet rose",
+    note: "For all the soft little moments that deserve to stay.",
   },
 };
 

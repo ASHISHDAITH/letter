@@ -2,13 +2,17 @@
 
 :root {
   --espresso: #211711;
-  --parchment: #f2e9d9;
-  --ivory: #e8ddc9;
+  --parchment: #e9d9bc;
+  --ivory: #f6ebdd;
+  --burnt-edge: #986b43;
+  --deep-ink: #38251d;
+  --muted-rose: #a45d61;
+  --dusty-burgundy: #713e43;
   --champagne: #d8c19b;
-  --bronze: #a98255;
+  --bronze: #b28a54;
   --chocolate: #35261f;
   --sage: #89917a;
-  --butter: #f1d477;
+  --butter: #e5b94f;
   --cream: #fff9ec;
 }
 
@@ -17,12 +21,13 @@
   --font-display: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-hand: var(--font-handwriting), cursive;
+  --font-letter: var(--font-kalam), var(--font-handwriting), cursive;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4rem;
-  background-color: var(--parchment);
+  background-color: #f2e9d9;
   color: var(--espresso);
 }
 
@@ -40,17 +45,74 @@ body {
 
 /* Subtle organic cotton-paper texture overlay */
 .paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
-/* Fine stationery horizontal rule subtly visible inside the main letter */
-.letter-sheet {
-  background-color: var(--cream);
+/* Aged vintage stationery sheet with faint stains, soft browned edges, and subtle rulings */
+.vintage-letter-paper {
+  background-color: #f6ebdd;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(216, 193, 155, 0.16), transparent 52%),
-    radial-gradient(circle at 86% 88%, rgba(169, 130, 85, 0.1), transparent 48%),
-    linear-gradient(to bottom, transparent 35px, rgba(169, 130, 85, 0.065) 36px);
-  background-size: 100% 100%, 100% 100%, 100% 36px;
+    radial-gradient(ellipse at 14% 10%, rgba(152, 107, 67, 0.14) 0%, transparent 45%),
+    radial-gradient(ellipse at 88% 14%, rgba(152, 107, 67, 0.12) 0%, transparent 42%),
+    radial-gradient(ellipse at 10% 90%, rgba(152, 107, 67, 0.16) 0%, transparent 46%),
+    radial-gradient(ellipse at 92% 88%, rgba(113, 62, 67, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 52% 48%, rgba(255, 249, 236, 0.55) 0%, rgba(233, 217, 188, 0.28) 100%),
+    linear-gradient(to bottom, transparent 35px, rgba(152, 107, 67, 0.075) 36px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 36px;
+  box-shadow:
+    inset 0 0 42px rgba(152, 107, 67, 0.24),
+    inset 0 0 12px rgba(102, 64, 34, 0.22),
+    inset 0 0 3px rgba(56, 37, 29, 0.28),
+    0 24px 64px rgba(33, 23, 17, 0.16);
+}
+
+/* Softly singed & worn outer perimeter pseudo-border */
+.burnt-paper-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(120, 74, 38, 0.28), transparent 18%),
+    radial-gradient(circle at 100% 0%, rgba(120, 74, 38, 0.24), transparent 16%),
+    radial-gradient(circle at 0% 100%, rgba(120, 74, 38, 0.26), transparent 18%),
+    radial-gradient(circle at 100% 100%, rgba(120, 74, 38, 0.28), transparent 20%);
+  box-shadow:
+    inset 0 0 22px rgba(132, 86, 48, 0.26),
+    inset 0 0 6px rgba(82, 49, 24, 0.34);
+  z-index: 2;
+}
+
+/* Faint folded paper creases across the sheet */
+.paper-crease-top {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(152, 107, 67, 0.12) 48%,
+    rgba(255, 249, 236, 0.55) 52%,
+    transparent
+  );
+}
+
+/* Vinyl spin animation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-slow {
+  animation: vinyl-spin 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-slow {
+    animation: none;
+  }
 }
 
 /* Editorial scrollbar */
@@ -59,23 +121,23 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #e8ddc9;
+  background: #e9d9bc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a98255;
+  background: #986b43;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #35261f;
+  background: #38251d;
 }
 
 /* Print-friendly keepsake styling for the main letter */
 @media print {
   body {
-    background: #fff9ec !important;
-    color: #211711 !important;
+    background: #f6ebdd !important;
+    color: #38251d !important;
   }
 
   .no-print {
@@ -84,7 +146,7 @@ body {
 
   .print-only-letter {
     box-shadow: none !important;
-    border: 1px solid #d8c19b !important;
+    border: 1px solid #986b43 !important;
     padding: 1.5rem !important;
     margin: 0 !important;
     max-width: 100% !important;

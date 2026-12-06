@@ -53,6 +53,9 @@ export const FINAL_FLOWER_WISH = {
   text: "May you always have something beautiful to look forward to, somewhere peaceful to rest, and little reasons to smile.",
 } as const;
 
+export const LETTER_ROSE_NOTE =
+  "Some flowers are given for a moment. Some become part of a memory.";
+
 export const FINAL_PAGE_COPY = {
   heading: "Some things are worth keeping.",
   message:

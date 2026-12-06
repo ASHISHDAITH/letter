@@ -3,7 +3,10 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { OPENING_PAGE_COPY } from "@/data/memories";
-import { BotanicalDivider, CornerSprig } from "./BotanicalMotifs";
+import { VintageLetterPaper } from "./VintageLetterPaper";
+import { RoseCornerIllustration, RosePetal } from "./RoseDecorations";
+import { PressedFlower } from "./PressedFlower";
+import { HandwrittenAnnotation } from "./HandwrittenAnnotation";
 
 interface OpeningPageProps {
   onTurnPage: () => void;
@@ -15,7 +18,7 @@ export function OpeningPage({ onTurnPage, hasTurnedPage }: OpeningPageProps) {
     <section
       id="opening-page"
       aria-labelledby="opening-salutation"
-      className="relative flex min-h-[88dvh] w-full items-center justify-center bg-[#F2E9D9] px-5 py-20 sm:px-8 sm:py-28"
+      className="relative flex min-h-[88dvh] w-full items-center justify-center bg-[#E9D9BC]/70 px-5 py-20 sm:px-8 sm:py-28"
     >
       <div
         aria-hidden="true"
@@ -26,55 +29,79 @@ export function OpeningPage({ onTurnPage, hasTurnedPage }: OpeningPageProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full max-w-2xl rounded-sm border border-[#D8C19B]/70 bg-[#FFF9EC] px-7 py-14 shadow-[0_22px_60px_rgba(33,23,17,0.08)] sm:px-14 sm:py-20"
+        className="relative w-full max-w-2xl"
       >
-        <CornerSprig className="pointer-events-none absolute top-2 left-2 h-16 w-16 opacity-60" />
-        <CornerSprig className="pointer-events-none absolute bottom-2 right-2 h-16 w-16 rotate-180 opacity-60" />
+        <VintageLetterPaper
+          showFoldCreases={false}
+          cornerNote="little things, always — thank you for opening this."
+          className="px-7 py-14 sm:px-14 sm:py-20"
+        >
+          {/* Delicate inner journal border */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-3 rounded-[2px] border border-[#986B43]/22 sm:inset-4"
+          />
 
-        <div className="relative z-10 mx-auto max-w-lg text-center">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#A98255]">
-            Folio I · Preface
-          </p>
+          <RoseCornerIllustration className="pointer-events-none absolute -top-1 -left-1 h-20 w-20 opacity-70 sm:h-24 sm:w-24" />
+          <RosePetal
+            tone="rose"
+            className="pointer-events-none absolute top-6 right-8 rotate-12 opacity-65"
+          />
 
-          <h2
-            id="opening-salutation"
-            className="mt-6 font-display text-3xl font-normal italic text-[#211711] sm:text-4xl"
-          >
-            {OPENING_PAGE_COPY.salutation}
-          </h2>
+          <div className="relative z-10 mx-auto max-w-lg text-center">
+            <div className="flex items-center justify-center gap-3">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#986B43]">
+                Folio I · Preface
+              </p>
+            </div>
 
-          <blockquote className="mt-7 font-serif text-xl leading-relaxed italic text-[#35261F] sm:text-2xl">
-            &ldquo;{OPENING_PAGE_COPY.epigraph}&rdquo;
-          </blockquote>
+            <div className="mt-3 flex justify-end sm:pr-4">
+              <HandwrittenAnnotation
+                text="for you, Bhambya"
+                className="-rotate-2"
+              />
+            </div>
 
-          <BotanicalDivider className="my-8" />
-
-          <p className="font-sans text-[15px] leading-[1.9] text-[#35261F]/90 sm:text-base">
-            {OPENING_PAGE_COPY.intro}
-          </p>
-
-          <div className="mt-10 flex flex-col items-center gap-3">
-            <button
-              type="button"
-              onClick={onTurnPage}
-              className="group inline-flex items-center gap-3 rounded-full border border-[#A98255]/55 bg-[#F2E9D9] px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#211711] transition-all duration-300 hover:border-[#211711] hover:bg-[#211711] hover:text-[#FFF9EC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A98255]"
+            <h2
+              id="opening-salutation"
+              className="mt-2 font-hand text-4xl font-normal text-[#38251D] sm:text-5xl"
             >
-              <span>{OPENING_PAGE_COPY.cta}</span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-y-0.5"
-              >
-                ↓
-              </span>
-            </button>
+              {OPENING_PAGE_COPY.salutation}
+            </h2>
 
-            {hasTurnedPage && (
-              <span className="text-[11px] tracking-widest text-[#89917A] uppercase">
-                Scroll gently to explore
-              </span>
-            )}
+            <blockquote className="mt-6 font-serif text-xl leading-relaxed italic text-[#38251D] sm:text-2xl">
+              &ldquo;{OPENING_PAGE_COPY.epigraph}&rdquo;
+            </blockquote>
+
+            <PressedFlower variant="trio" className="my-4" />
+
+            <p className="font-letter text-[17px] leading-[1.9] text-[#38251D]/90 sm:text-[19px]">
+              {OPENING_PAGE_COPY.intro}
+            </p>
+
+            <div className="mt-10 flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={onTurnPage}
+                className="group inline-flex items-center gap-3 rounded-full border border-[#986B43]/65 bg-[#E9D9BC]/70 px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#38251D] transition-all duration-300 hover:border-[#38251D] hover:bg-[#38251D] hover:text-[#F6EBDD] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43]"
+              >
+                <span>{OPENING_PAGE_COPY.cta}</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-y-0.5"
+                >
+                  ↓
+                </span>
+              </button>
+
+              {hasTurnedPage && (
+                <span className="font-hand text-base text-[#89917A]">
+                  turn down gently to explore
+                </span>
+              )}
+            </div>
           </div>
-        </div>
+        </VintageLetterPaper>
       </motion.article>
     </section>
   );

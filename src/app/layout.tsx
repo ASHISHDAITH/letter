@@ -4,6 +4,7 @@ import {
   Playfair_Display,
   Inter,
   Caveat,
+  Kalam,
 } from "next/font/google";
 import "./globals.css";
 
@@ -37,6 +38,13 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const kalam = Kalam({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  variable: "--font-kalam",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "A Small Archive of You — For Shreja",
   description:
@@ -55,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${playfair.variable} ${inter.variable} ${caveat.variable}`}
+      className={`${cormorant.variable} ${playfair.variable} ${inter.variable} ${caveat.variable} ${kalam.variable}`}
     >
       <body className="bg-[#F2E9D9] text-[#211711] antialiased selection:bg-[#D8C19B]/50 selection:text-[#211711]">
         {children}

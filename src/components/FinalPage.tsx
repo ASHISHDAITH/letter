@@ -4,7 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { FINAL_PAGE_COPY } from "@/data/memories";
-import { BotanicalDivider } from "./BotanicalMotifs";
+import { PressedFlower } from "./PressedFlower";
+import { RosePetal } from "./RoseDecorations";
 
 interface FinalPageProps {
   onReturnToEnvelope: () => void;
@@ -14,7 +15,7 @@ export function FinalPage({ onReturnToEnvelope }: FinalPageProps) {
   return (
     <footer
       id="final-page"
-      className="relative w-full bg-[#E8DDC9] px-5 py-24 text-center text-[#211711] sm:px-8 sm:py-32"
+      className="relative w-full bg-[#E9D9BC] px-5 py-24 text-center text-[#38251D] sm:px-8 sm:py-32"
     >
       <div
         aria-hidden="true"
@@ -29,8 +30,12 @@ export function FinalPage({ onReturnToEnvelope }: FinalPageProps) {
         className="relative z-10 mx-auto flex max-w-xl flex-col items-center"
       >
         {/* Small closing bouquet visual */}
-        <div className="mb-8 w-36 overflow-hidden rounded-sm border border-[#D8C19B]/80 bg-[#F2E9D9] p-2 shadow-sm sm:w-44">
-          <div className="relative aspect-[896/1200] w-full">
+        <div className="relative mb-8 w-36 rounded-sm border border-[#986B43]/45 bg-[#F6EBDD] p-2 shadow-sm sm:w-44">
+          <RosePetal
+            tone="rose"
+            className="pointer-events-none absolute -top-2 -right-2 rotate-12 opacity-75"
+          />
+          <div className="relative aspect-[896/1200] w-full overflow-hidden rounded-xs bg-[#F2E9D9]">
             <Image
               src="/flowers/bouquet-illustration.jpg"
               alt="Miniature bouquet of tulips and sunflowers"
@@ -45,14 +50,14 @@ export function FinalPage({ onReturnToEnvelope }: FinalPageProps) {
           {FINAL_PAGE_COPY.heading}
         </h2>
 
-        <p className="mt-4 max-w-md font-serif text-lg leading-relaxed text-[#35261F]/90 sm:text-xl">
+        <p className="mt-4 max-w-md font-serif text-lg leading-relaxed text-[#38251D]/90 sm:text-xl">
           &ldquo;{FINAL_PAGE_COPY.message}&rdquo;
         </p>
 
-        <BotanicalDivider className="my-8" />
+        <PressedFlower variant="trio" className="my-4" />
 
         <div className="space-y-1">
-          <p className="font-serif text-base italic text-[#35261F]">
+          <p className="font-serif text-base italic text-[#38251D]">
             {FINAL_PAGE_COPY.signOffPrefix}
           </p>
           <p className="font-hand text-4xl font-semibold text-[#211711]">
@@ -60,14 +65,14 @@ export function FinalPage({ onReturnToEnvelope }: FinalPageProps) {
           </p>
         </div>
 
-        <p className="mt-10 font-hand text-xl text-[#35261F]/80 sm:text-2xl">
+        <p className="mt-10 font-hand text-xl text-[#38251D]/80 sm:text-2xl">
           {FINAL_PAGE_COPY.closingNote}
         </p>
 
         <button
           type="button"
           onClick={onReturnToEnvelope}
-          className="no-print mt-10 rounded-full border border-[#A98255]/55 bg-[#FFF9EC]/85 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#35261F] transition-colors hover:border-[#211711] hover:bg-[#211711] hover:text-[#FFF9EC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A98255]"
+          className="no-print mt-10 rounded-full border border-[#986B43]/60 bg-[#F6EBDD] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#38251D] transition-colors hover:border-[#38251D] hover:bg-[#38251D] hover:text-[#FFF9EC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43]"
         >
           Close the envelope
         </button>

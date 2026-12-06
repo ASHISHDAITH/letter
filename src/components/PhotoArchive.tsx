@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { GALLERY_COPY, GALLERY_PHOTOS } from "@/data/gallery";
 import { PhotoLightbox } from "./PhotoLightbox";
+import { RosePetal } from "./RoseDecorations";
+import { HandwrittenAnnotation } from "./HandwrittenAnnotation";
 
 export function PhotoArchive() {
   const [showAll, setShowAll] = useState(false);
@@ -38,7 +40,7 @@ export function PhotoArchive() {
           transition={{ duration: 0.8 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#A98255]">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#986B43]">
             Folio III · Preserved Frames
           </p>
           <h2
@@ -47,9 +49,15 @@ export function PhotoArchive() {
           >
             {GALLERY_COPY.heading}
           </h2>
-          <p className="mt-3 font-serif text-lg italic text-[#35261F]/80 sm:text-xl">
+          <p className="mt-3 font-serif text-lg italic text-[#38251D]/85 sm:text-xl">
             &ldquo;{GALLERY_COPY.subtitle}&rdquo;
           </p>
+          <div className="mt-3 flex justify-center">
+            <HandwrittenAnnotation
+              text="little things, always"
+              className="-rotate-1 text-base sm:text-lg"
+            />
+          </div>
         </motion.div>
 
         {/* Pinterest-inspired Editorial Masonry */}
@@ -71,24 +79,38 @@ export function PhotoArchive() {
                   type="button"
                   onClick={() => setLightboxIndex(index)}
                   aria-label={`Open photograph: ${photo.archiveLabel}`}
-                  className={`group relative block w-full text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A98255] ${
+                  className={`group relative block w-full text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43] ${
                     isPolaroid
-                      ? "rounded-xs border border-[#D8C19B]/75 bg-[#FFF9EC] p-3 pb-6 shadow-[0_14px_34px_rgba(33,23,17,0.09)]"
+                      ? "rounded-xs border border-[#986B43]/40 bg-[#F6EBDD] p-3 pb-6 shadow-[0_14px_34px_rgba(33,23,17,0.11)]"
                       : isFeature
-                      ? "rounded-sm border border-[#A98255]/45 bg-[#FFF9EC] p-2.5 shadow-[0_18px_46px_rgba(33,23,17,0.11)]"
-                      : "rounded-sm border border-[#D8C19B]/65 bg-[#E8DDC9]/55 p-2 shadow-[0_12px_30px_rgba(33,23,17,0.07)]"
+                      ? "rounded-sm border border-[#B28A54]/55 bg-[#FFF9EC] p-2.5 shadow-[0_18px_46px_rgba(33,23,17,0.13)]"
+                      : "rounded-sm border border-[#986B43]/30 bg-[#E9D9BC]/65 p-2 shadow-[0_12px_30px_rgba(33,23,17,0.08)]"
                   }`}
                 >
                   {/* Subtle tape accent on Polaroids */}
                   {isPolaroid && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-14 -translate-x-1/2 -rotate-2 bg-[#D8C19B]/45 backdrop-blur-[1px]"
+                      className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-14 -translate-x-1/2 -rotate-2 border border-[#986B43]/20 bg-[#D8C19B]/55 backdrop-blur-[1px]"
+                    />
+                  )}
+
+                  {/* Occasional delicate rose petal tucked at frame corner */}
+                  {index === 0 && (
+                    <RosePetal
+                      tone="rose"
+                      className="pointer-events-none absolute -bottom-2 -right-2 z-10 rotate-12 opacity-75"
+                    />
+                  )}
+                  {index === 3 && (
+                    <RosePetal
+                      tone="burgundy"
+                      className="pointer-events-none absolute -top-2 right-4 z-10 -rotate-12 scale-90 opacity-70"
                     />
                   )}
 
                   <div
-                    className="relative w-full overflow-hidden rounded-[2px] bg-[#E8DDC9]"
+                    className="relative w-full overflow-hidden rounded-[2px] bg-[#E9D9BC]"
                     style={{
                       aspectRatio: `${photo.width} / ${photo.height}`,
                     }}
@@ -105,16 +127,16 @@ export function PhotoArchive() {
                   </div>
 
                   <figcaption className="mt-3 flex items-baseline justify-between gap-3 px-1">
-                    <span className="font-hand text-lg text-[#35261F] sm:text-xl">
+                    <span className="font-hand text-lg text-[#38251D] sm:text-xl">
                       {photo.archiveLabel}
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#A98255] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      View
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#986B43] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      {index === 1 ? "keep this one" : "View"}
                     </span>
                   </figcaption>
 
                   {photo.note && (
-                    <p className="mt-0.5 px-1 font-serif text-xs italic text-[#35261F]/70">
+                    <p className="mt-0.5 px-1 font-serif text-xs italic text-[#38251D]/75">
                       {photo.note}
                     </p>
                   )}
@@ -129,7 +151,7 @@ export function PhotoArchive() {
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="rounded-full border border-[#A98255]/55 bg-[#FFF9EC] px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#211711] shadow-xs transition-all duration-300 hover:border-[#211711] hover:bg-[#211711] hover:text-[#FFF9EC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A98255]"
+            className="rounded-full border border-[#986B43]/60 bg-[#F6EBDD] px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#38251D] shadow-xs transition-all duration-300 hover:border-[#38251D] hover:bg-[#38251D] hover:text-[#FFF9EC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#986B43]"
           >
             {showAll
               ? "Show curated highlights (12)"
