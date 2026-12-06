@@ -96,12 +96,16 @@ body {
       rgba(133, 88, 51, 0.19) 98%,
       rgba(105, 65, 34, 0.33) 100%
     ),
-    radial-gradient(ellipse at 0% 0%, rgba(107, 63, 31, 0.30), transparent 22%),
-    radial-gradient(ellipse at 100% 0%, rgba(107, 63, 31, 0.27), transparent 20%),
-    radial-gradient(ellipse at 0% 100%, rgba(107, 63, 31, 0.29), transparent 23%),
-    radial-gradient(ellipse at 100% 100%, rgba(107, 63, 31, 0.31), transparent 24%),
-    radial-gradient(ellipse at 50% 0%, rgba(152, 107, 67, 0.12), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(152, 107, 67, 0.12), transparent 35%);
+    radial-gradient(ellipse at 0% 0%, rgba(107, 63, 31, 0.27), transparent 19%),
+    radial-gradient(ellipse at 100% 0%, rgba(107, 63, 31, 0.24), transparent 16%),
+    radial-gradient(ellipse at 0% 100%, rgba(107, 63, 31, 0.25), transparent 21%),
+    radial-gradient(ellipse at 100% 100%, rgba(107, 63, 31, 0.29), transparent 22%),
+    radial-gradient(ellipse at 22% 0%, rgba(152, 107, 67, 0.13), transparent 24%),
+    radial-gradient(ellipse at 73% 0%, rgba(152, 107, 67, 0.09), transparent 19%),
+    radial-gradient(ellipse at 0% 38%, rgba(133, 88, 51, 0.12), transparent 12%),
+    radial-gradient(ellipse at 100% 64%, rgba(133, 88, 51, 0.13), transparent 13%),
+    radial-gradient(ellipse at 36% 100%, rgba(152, 107, 67, 0.11), transparent 21%),
+    radial-gradient(ellipse at 84% 100%, rgba(152, 107, 67, 0.12), transparent 17%);
   box-shadow:
     inset 0 0 34px rgba(132, 86, 48, 0.24),
     inset 0 0 10px rgba(82, 49, 24, 0.22),
@@ -229,15 +233,17 @@ body {
 }
 .heirloom-letter .letter-ink {
   color: #35231d;
-  text-shadow: 0 .18px 0 rgba(53, 35, 29, .22);
-  font-family: var(--font-letter), var(--font-handwriting), cursive;
-  letter-spacing: .006em;
-  line-height: 1.94;
-  transform: rotate(-.12deg);
+  text-shadow: 0 .18px 0 rgba(53, 35, 29, .22), .12px 0 rgba(53, 35, 29, .12);
+  /* Caveat reads as flowing personal penmanship; Kalam remains for short notes. */
+  font-family: var(--font-handwriting), cursive;
+  font-weight: 500;
+  letter-spacing: .008em;
+  line-height: 1.82;
+  font-synthesis: none;
 }
-.heirloom-letter .letter-ink p:nth-of-type(3n + 1) { transform: rotate(-.12deg); }
-.heirloom-letter .letter-ink p:nth-of-type(3n + 2) { transform: rotate(.08deg); }
-.heirloom-letter .letter-ink p:nth-of-type(3n) { transform: rotate(-.04deg); }
+.heirloom-letter .letter-ink p {
+  transform: none;
+}
 .heirloom-margin-note {
   font-family: var(--font-handwriting), cursive;
   color: #85514d;
@@ -250,7 +256,7 @@ body {
 }
 @media (max-width: 640px) {
   .heirloom-letter::after { inset: 5px; }
-  .heirloom-letter .letter-ink { line-height: 1.82; letter-spacing: 0; }
+  .heirloom-letter .letter-ink { line-height: 1.72; letter-spacing: .004em; }
 }
 @media print {
   .heirloom-letter { box-shadow: none !important; }
