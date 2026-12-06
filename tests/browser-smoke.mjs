@@ -40,16 +40,22 @@ async function checkAccessibility(page, label) {
 
   for (const violation of results.violations) {
     console.log(`  [${violation.impact}] ${violation.id}: ${violation.help} (${violation.nodes.length} elements)`);
+    for (const node of violation.nodes) {
+      console.log(`    target=${node.target.join(" ")}; ${node.failureSummary?.replace(/\\s+/g, " ").slice(0, 500) ?? ""}`);
+    }
   }
   assert(serious.length === 0, `Accessibility ${label}: serious or critical violations: ${serious.map((item) => item.id).join(", ")}.`);
 }
 
 async function enterArchive(page) {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 90000 });
+  if ([320, 1440].includes(page.viewportSize()?.width ?? 0)) {
+    await checkAccessibility(page, "sealed envelope");
+  }
   await page.locator('section[aria-label="Sealed letter envelope"] button').last().click();
   await page.locator("#opening-page").waitFor({ state: "visible", timeout: 15000 });
   if ([320, 1440].includes(page.viewportSize()?.width ?? 0)) {
-    await checkAccessibility(page, "sealed envelope");
+    await checkAccessibility(page, "opening folio");
   }
   await page.getByRole("button", { name: "Turn the page" }).click();
   await page.locator("#bouquet-section").waitFor({ state: "attached", timeout: 15000 });
