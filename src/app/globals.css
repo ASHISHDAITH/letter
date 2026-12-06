@@ -399,7 +399,7 @@ body {
 }
 .herbarium-specimen__art { height: 6rem; }
 .herbarium-specimen__art--large { height: 13rem; }
-.herbarium-specimen__art--large > div { transform: scale(1.7); }
+.herbarium-specimen__art--large > div { scale: 1.7; }
 .specimen-note {
   border: 1px solid rgba(152,107,67,.38);
   box-shadow: 0 10px 26px rgba(33,23,17,.08);
