@@ -72,7 +72,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               <AnimatePresence>
                 {stampNoteOpen && (
                   <motion.p role="status" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 max-w-xs font-hand text-xl text-[#713E43]">
-                    Psst... someone thinks you're very special.
+                    Psst... someone thinks you&apos;re very special.
                   </motion.p>
                 )}
               </AnimatePresence>
