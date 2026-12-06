@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 type BouquetKind = "tulips" | "sunflowers" | "roses";
 
 function TulipHead({ x, y, fill, scale = 1 }: { x: number; y: number; fill: string; scale?: number }) {
